@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multiplication Table Generator</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1><i class="fas fa-times"></i> Multiplication Table Generator</h1>
+        <p class="tagline">
+          <strong>
+            Create beautiful multiplication tables for any number with custom
+            ranges. Perfect for learning and teaching mathematics.
+          </strong>
+        </p>
+        <button id="themeToggle" class="theme-btn">
+          <i class="fas fa-moon"></i> Dark Mode
+        </button>
+      </header>
+
+      <div class="main-content">
+        <div class="controls">
+          <h2>Generate Table</h2>
+          <div class="form-group">
+            <label for="number"
+              ><i class="fas fa-calculator"></i> Which multiplication
+              table?</label
+            >
+            <input
+              type="number"
+              id="table"
+              min="1"
+              max="1000"
+              value=""
+              placeholder="Enter a number"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="start"><i class="fas fa-play"></i> Start from</label>
+            <input
+              type="number"
+              id="start"
+              min="1"
+              max="1000"
+              value=""
+              placeholder="Enter Start Number"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="end"><i class="fas fa-flag-checkered"></i> Up to</label>
+            <input
+              type="number"
+              id="end"
+              min="1"
+              max="1000"
+              value=""
+              placeholder="End Number"
+            />
+          </div>
+
+          <!-- 
+                    JS FUNCTIONALITY NEEDED HERE:
+                    Add onclick event to this button to generate table
+                    Function should:
+                    1. Get values from number, start, and end inputs
+                    2. Validate the inputs
+                    3. Generate multiplication table
+                    4. Display in the #tableResult section
+                -->
+          <button onclick="generate_table(event)" id="generateBtn">
+            <i class="fas fa-sync-alt"></i> Generate Multiplication Table
+          </button>
+
+          <div class="examples">
+            <h3><i class="fas fa-lightbulb"></i> Examples</h3>
+            <p>• 7's table from 1 to 30: 7 × 1 = 7 ... 7 × 30 = 210</p>
+            <p>• 12's table from 1 to 20: 12 × 1 = 12 ... 12 × 20 = 240</p>
+            <p>• 5's table from 10 to 25: 5 × 10 = 50 ... 5 × 25 = 125</p>
+          </div>
+        </div>
+
+        <div class="result">
+          <h2>Multiplication Table</h2>
+
+          <!-- 
+                    JS FUNCTIONALITY NEEDED HERE:
+                    Show loading spinner when generating table
+                    Hide when table is ready
+                -->
+          <div class="loading" id="loading">
+            <div class="spinner"></div>
+            Generating table...
+          </div>
+
+          <!-- 
+                    JS OUTPUT AREA:
+                    The generated multiplication table should be displayed here
+                    You can create a table element dynamically with JavaScript
+                    Format: Number × Multiplier = Result (e.g., 7 × 1 = 7)
+                    The table should be responsive and well-styled
+                -->
+          <div id="tableResult">
+            <div class="info-box">
+              <p>
+                <i class="fas fa-info-circle"></i> Enter values and click
+                "Generate Multiplication Table" to see the results here.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <p>
+          Multiplication Table Generator &copy; 2023 | Made with
+          <i class="fas fa-heart" style="color: #e74c3c"></i> for Math Learners
+        </p>
+        <p>
+          This tool is responsive and works on all devices - phones, tablets,
+          and desktops.
+        </p>
+      </footer>
+    </div>
+
+    <!-- 
+        ADD YOUR JAVASCRIPT HERE:
+        You can create a separate script.js file or add inline script
+        Functionality needed:
+        1. Get DOM elements (inputs, button, result area)
+        2. Add event listener to generate button
+        3. Create function to generate table based on inputs
+        4. Validate inputs (positive numbers, start <= end, reasonable range)
+        5. Display results in a table format in #tableResult
+        6. Add loading state during generation
+        7. Optional: Add keyboard support (Enter key to generate)
+    -->
+
+    <script src="script.js"></script>
+  </body>
+</html>
